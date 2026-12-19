@@ -1029,35 +1029,38 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
           </div>
         </div>
         <div class="reveal d2">
-          <form id="hireForm" novalidate>
+          <form id="hireForm" name="hire-us-enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/" novalidate>
+            <input type="hidden" name="form-name" value="hire-us-enquiry">
+            <p hidden><label>Do not fill this in: <input name="bot-field"></label></p>
             <h3>Company search enquiry</h3>
-            <p class="hint">For companies and hiring leaders. Your email app will open with the details ready to send to Ana. Nothing is saved on this page.</p>
+            <p class="hint">For companies and hiring leaders. Submit here and Ana and the team will receive your enquiry directly. The conversation stays confidential.</p>
             <div class="field-row">
-              <div class="field"><label for="hCompany">Company name</label><input id="hCompany" type="text" autocomplete="organization" placeholder="Your company or organisation" required></div>
-              <div class="field"><label for="hName">Your name</label><input id="hName" type="text" autocomplete="name" placeholder="Your full name" required></div>
+              <div class="field"><label for="hCompany">Company name</label><input id="hCompany" name="company-name" type="text" autocomplete="organization" placeholder="Your company or organisation" required></div>
+              <div class="field"><label for="hName">Your name</label><input id="hName" name="your-name" type="text" autocomplete="name" placeholder="Your full name" required></div>
             </div>
-            <div class="field"><label for="hEmail">Work email</label><input id="hEmail" type="email" autocomplete="email" placeholder="you@company.com" required></div>
-            <div class="field"><label for="hRole">Role or roles you need help filling</label><input id="hRole" type="text" placeholder="For example, Finance Director and Head of Operations" required></div>
+            <div class="field"><label for="hEmail">Work email</label><input id="hEmail" name="work-email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+            <div class="field"><label for="hRole">Role or roles you need help filling</label><input id="hRole" name="role-to-fill" type="text" placeholder="For example, Finance Director and Head of Operations" required></div>
             <div class="field-row">
               <div class="field"><label for="hLevel">Level</label>
-                <select id="hLevel"><option>C-suite</option><option>Director</option><option>Manager</option><option>VP</option><option>Chair or Non-Executive Director</option><option>Advisory board</option><option>Several levels</option></select></div>
-              <div class="field"><label for="hLocation">Location</label><input id="hLocation" type="text" placeholder="City and country"></div>
+                <select id="hLevel" name="level"><option>C-suite</option><option>Director</option><option>Manager</option><option>VP</option><option>Chair or Non-Executive Director</option><option>Advisory board</option><option>Several levels</option></select></div>
+              <div class="field"><label for="hLocation">Location</label><input id="hLocation" name="location" type="text" placeholder="City and country"></div>
             </div>
             <div class="field-row">
               <div class="field"><label for="hSector">Sector</label>
-                <select id="hSector"><option>Financial services</option><option>Technology, product, data and AI</option><option>Healthcare and life sciences</option><option>Professional services</option><option>Private equity and venture capital</option><option>Energy and industrials</option><option>Consumer and retail</option><option>Nonprofit and public sector</option><option>Other</option></select></div>
+                <select id="hSector" name="sector"><option>Financial services</option><option>Technology, product, data and AI</option><option>Healthcare and life sciences</option><option>Professional services</option><option>Private equity and venture capital</option><option>Energy and industrials</option><option>Consumer and retail</option><option>Nonprofit and public sector</option><option>Other</option></select></div>
               <div class="field"><label for="hCount">How many hires</label>
-                <select id="hCount"><option>1 hire</option><option>2 to 3 hires</option><option>4 to 6 hires</option><option>More than 6 hires</option><option>Not sure yet</option></select></div>
+                <select id="hCount" name="how-many-hires"><option>1 hire</option><option>2 to 3 hires</option><option>4 to 6 hires</option><option>More than 6 hires</option><option>Not sure yet</option></select></div>
             </div>
             <div class="field-row">
               <div class="field"><label for="hUrgency">Urgency</label>
-                <select id="hUrgency"><option>Urgent, start now</option><option>Within the next month</option><option>Planning ahead</option><option>Exploring options</option></select></div>
+                <select id="hUrgency" name="urgency"><option>Urgent, start now</option><option>Within the next month</option><option>Planning ahead</option><option>Exploring options</option></select></div>
               <div class="field"><label for="hConf">Confidentiality need</label>
-                <select id="hConf"><option>Standard confidential search</option><option>Highly confidential, identity protected</option><option>Replacing a sitting executive</option><option>Open search</option></select></div>
+                <select id="hConf" name="confidentiality-need"><option>Standard confidential search</option><option>Highly confidential, identity protected</option><option>Replacing a sitting executive</option><option>Open search</option></select></div>
             </div>
-            <div class="field"><label for="hMsg">Message</label><textarea id="hMsg" placeholder="What does success look like in this role? Reporting line, team, timeline, and anything Ana should know."></textarea></div>
+            <div class="field"><label for="hMsg">Message</label><textarea id="hMsg" name="message" placeholder="What does success look like in this role? Reporting line, team, timeline, and anything Ana should know."></textarea></div>
             <button class="btn" type="submit" style="width:100%">Reach out to Ana and the team</button>
-            <p class="form-note" id="hireNote">This opens your email app addressed to ana.s.peraton@gmail.com. The conversation stays confidential.</p>
+            <p class="form-note" id="hireNote">Your enquiry is sent to Ana and the team when you press submit. The conversation stays confidential.</p>
+            <div class="thankyou" id="hireThanks" hidden><b>Thank you. Your company enquiry has been received.</b> Ana and the team will review it confidentially and come back to you about a first conversation.</div>
           </form>
         </div>
       </div>
@@ -1891,48 +1894,50 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
             </article>
           </div>
           <div class="review-steps">
-            <div class="mini reveal d1"><span class="n">Step 1</span><h3>Share it</h3><p>Fill in the review form and send it from your email app.</p></div>
+            <div class="mini reveal d1"><span class="n">Step 1</span><h3>Share it</h3><p>Fill in the review form and submit it here.</p></div>
             <div class="mini reveal d2"><span class="n">Step 2</span><h3>We verify it</h3><p>Every review is checked with the sender before anything goes live.</p></div>
             <div class="mini reveal d3"><span class="n">Step 3</span><h3>It is published</h3><p>Approved reviews appear here with your name and company, or anonymously if you prefer.</p></div>
           </div>
         </div>
         <div class="reveal d2">
-          <form id="reviewForm" novalidate>
+          <form id="reviewForm" name="client-review" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/" novalidate>
+            <input type="hidden" name="form-name" value="client-review">
+            <p hidden><label>Do not fill this in: <input name="bot-field"></label></p>
             <h3>Add your review</h3>
-            <p class="hint">For companies and clients who have worked with Ana or the team. Your email app will open with your review ready to send. Reviews are verified and approved before appearing on this website, so nothing goes live automatically.</p>
+            <p class="hint">For companies and clients who have worked with Ana or the team. Submit here and your review goes to Ana for checking. Reviews are verified and approved before appearing on this website, so nothing goes live automatically.</p>
             <div class="field-row">
-              <div class="field"><label for="rName">Your name</label><input id="rName" type="text" autocomplete="name" placeholder="Your full name" required></div>
-              <div class="field"><label for="rCompany">Company or organisation</label><input id="rCompany" type="text" autocomplete="organization" placeholder="Company name"></div>
+              <div class="field"><label for="rName">Your name</label><input id="rName" name="reviewer-name" type="text" autocomplete="name" placeholder="Your full name" required></div>
+              <div class="field"><label for="rCompany">Company or organisation</label><input id="rCompany" name="company-or-organisation" type="text" autocomplete="organization" placeholder="Company name"></div>
             </div>
             <div class="field-row">
-              <div class="field"><label for="rRole">Your role</label><input id="rRole" type="text" placeholder="For example, HR Director"></div>
+              <div class="field"><label for="rRole">Your role</label><input id="rRole" name="reviewer-role" type="text" placeholder="For example, HR Director"></div>
               <div class="field"><label for="rType">You are a</label>
-                <select id="rType"><option>Company client</option><option>Candidate client</option></select></div>
+                <select id="rType" name="client-type"><option>Company client</option><option>Candidate client</option></select></div>
             </div>
             <div class="field">
               <label id="rStarsLabel">Your star rating</label>
               <div class="star-picker" id="starPicker" role="radiogroup" aria-labelledby="rStarsLabel">
-                <label><input type="radio" name="rStars" value="1" aria-label="1 star"><span aria-hidden="true">&#9733;</span></label>
-                <label><input type="radio" name="rStars" value="2" aria-label="2 stars"><span aria-hidden="true">&#9733;</span></label>
-                <label><input type="radio" name="rStars" value="3" aria-label="3 stars"><span aria-hidden="true">&#9733;</span></label>
-                <label><input type="radio" name="rStars" value="4" aria-label="4 stars"><span aria-hidden="true">&#9733;</span></label>
-                <label><input type="radio" name="rStars" value="5" aria-label="5 stars"><span aria-hidden="true">&#9733;</span></label>
+                <label><input type="radio" name="star-rating" value="1" aria-label="1 star"><span aria-hidden="true">&#9733;</span></label>
+                <label><input type="radio" name="star-rating" value="2" aria-label="2 stars"><span aria-hidden="true">&#9733;</span></label>
+                <label><input type="radio" name="star-rating" value="3" aria-label="3 stars"><span aria-hidden="true">&#9733;</span></label>
+                <label><input type="radio" name="star-rating" value="4" aria-label="4 stars"><span aria-hidden="true">&#9733;</span></label>
+                <label><input type="radio" name="star-rating" value="5" aria-label="5 stars"><span aria-hidden="true">&#9733;</span></label>
               </div>
             </div>
             <div class="field"><label for="rService">Service used</label>
-              <select id="rService"><option>Executive Search</option><option>Professional Search, Manager Director VP</option><option>Board Search</option><option>Confidential replacement</option><option>Market mapping</option><option>Shortlist preparation</option><option>Candidate registration and guidance</option><option>Other</option></select></div>
-            <div class="field"><label for="rTitle">Review title</label><input id="rTitle" type="text" placeholder="Sum it up in a few words"></div>
-            <div class="field"><label for="rText">Your review</label><textarea id="rText" placeholder="What did Ana or the team do for you, and what was the result?" required></textarea></div>
+              <select id="rService" name="service-used"><option>Executive Search</option><option>Professional Search, Manager Director VP</option><option>Board Search</option><option>Confidential replacement</option><option>Market mapping</option><option>Shortlist preparation</option><option>Candidate registration and guidance</option><option>Other</option></select></div>
+            <div class="field"><label for="rTitle">Review title</label><input id="rTitle" name="review-title" type="text" placeholder="Sum it up in a few words"></div>
+            <div class="field"><label for="rText">Your review</label><textarea id="rText" name="review" placeholder="What did Ana or the team do for you, and what was the result?" required></textarea></div>
             <div class="field">
               <label>Publishing permission</label>
               <div class="radio-row">
-                <label><input type="radio" name="rPermission" value="Publish my name and company">Publish my name and company with my review.</label>
-                <label><input type="radio" name="rPermission" value="Publish anonymously">Publish my review anonymously, without my name or company.</label>
+                <label><input type="radio" name="publishing-permission" value="Publish my name and company">Publish my name and company with my review.</label>
+                <label><input type="radio" name="publishing-permission" value="Publish anonymously">Publish my review anonymously, without my name or company.</label>
               </div>
             </div>
             <button class="btn" type="submit" style="width:100%">Send my review for checking</button>
-            <p class="form-note" id="reviewNote">This opens your email app addressed to ana.s.peraton@gmail.com. Your review is checked and approved before it appears here.</p>
-            <div class="thankyou" id="reviewThanks" hidden><b>Thank you for your review.</b> Your email app will open with your review ready to send to Ana. Once received, it will be verified and approved before publishing, so it will not appear on this page straight away.</div>
+            <p class="form-note" id="reviewNote">Your review is sent to Ana for checking when you press submit. It appears here only after verification and approval.</p>
+            <div class="thankyou" id="reviewThanks" hidden><b>Thank you. Your review has been received.</b> It will be verified and approved before publishing, so it will not appear on this page straight away.</div>
           </form>
         </div>
       </div>
@@ -1999,7 +2004,10 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
         </div>
 
         <div class="reveal d2">
-        <form id="enquiryForm" novalidate>
+        <form id="enquiryForm" name="vacancy-candidate-enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/" novalidate>
+          <input type="hidden" name="form-name" value="vacancy-candidate-enquiry">
+          <input type="hidden" name="enquiry-type" id="enquiryType" value="Employer vacancy">
+          <p hidden><label>Do not fill this in: <input name="bot-field"></label></p>
           <div class="tabs" role="tablist" aria-label="Enquiry type">
             <button type="button" class="tab-btn" id="tabEmployer" role="tab" aria-selected="true" aria-controls="panelEmployer">For Employers</button>
             <button type="button" class="tab-btn" id="tabCandidate" role="tab" aria-selected="false" aria-controls="panelCandidate">For Candidates</button>
@@ -2007,40 +2015,41 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
 
           <div class="form-panel" id="panelEmployer" role="tabpanel" aria-labelledby="tabEmployer">
             <h3>Submit a vacancy</h3>
-            <p class="hint">Tell Ana about the role. Your email app will open with the details ready to send, and the conversation stays confidential.</p>
-            <div class="field"><label for="eName">Your name</label><input id="eName" type="text" autocomplete="name" placeholder="Your full name" required></div>
-            <div class="field"><label for="eRole">Role title</label><input id="eRole" type="text" placeholder="For example, Finance Director" required></div>
+            <p class="hint">Tell Ana about the role. Submit here and Ana will receive the details directly. The conversation stays confidential.</p>
+            <div class="field"><label for="eName">Your name</label><input id="eName" name="vacancy-your-name" type="text" autocomplete="name" placeholder="Your full name" required></div>
+            <div class="field"><label for="eRole">Role title</label><input id="eRole" name="vacancy-role-title" type="text" placeholder="For example, Finance Director" required></div>
             <div class="field-row">
               <div class="field"><label for="eOrg">Organisation type</label>
-                <select id="eOrg"><option>Private company</option><option>Public company</option><option>Private equity backed</option><option>Nonprofit or public sector</option><option>Family owned</option><option>Other</option></select></div>
-              <div class="field"><label for="eLocation">Location</label><input id="eLocation" type="text" placeholder="City and country"></div>
+                <select id="eOrg" name="vacancy-organisation-type"><option>Private company</option><option>Public company</option><option>Private equity backed</option><option>Nonprofit or public sector</option><option>Family owned</option><option>Other</option></select></div>
+              <div class="field"><label for="eLocation">Location</label><input id="eLocation" name="vacancy-location" type="text" placeholder="City and country"></div>
             </div>
             <div class="field-row">
               <div class="field"><label for="eLevel">Level</label>
-                <select id="eLevel"><option>C-suite</option><option>Director</option><option>Manager</option><option>Chair or Non-Executive Director</option><option>Advisory board</option></select></div>
+                <select id="eLevel" name="vacancy-level"><option>C-suite</option><option>Director</option><option>Manager</option><option>Chair or Non-Executive Director</option><option>Advisory board</option></select></div>
               <div class="field"><label for="eConf">Confidentiality need</label>
-                <select id="eConf"><option>Standard confidential search</option><option>Highly confidential, identity protected</option><option>Replacing a sitting executive</option><option>Open search</option></select></div>
+                <select id="eConf" name="vacancy-confidentiality-need"><option>Standard confidential search</option><option>Highly confidential, identity protected</option><option>Replacing a sitting executive</option><option>Open search</option></select></div>
             </div>
-            <div class="field"><label for="eMsg">About the role</label><textarea id="eMsg" placeholder="Scope, reporting line, what success looks like, and anything Ana should know."></textarea></div>
+            <div class="field"><label for="eMsg">About the role</label><textarea id="eMsg" name="vacancy-message" placeholder="Scope, reporting line, what success looks like, and anything Ana should know."></textarea></div>
             <button class="btn" type="submit" data-form="employer" style="width:100%">Tell Ana about the role</button>
           </div>
 
           <div class="form-panel" id="panelCandidate" role="tabpanel" aria-labelledby="tabCandidate" hidden>
             <h3>Register confidentially</h3>
-            <p class="hint">Join the leadership network for future senior opportunities. Your email app will open ready to send. Attach your CV before sending if you wish.</p>
-            <div class="field"><label for="cName">Your name</label><input id="cName" type="text" autocomplete="name" placeholder="Your full name"></div>
-            <div class="field"><label for="cRole">Current role</label><input id="cRole" type="text" placeholder="For example, Operations Director"></div>
+            <p class="hint">Join the leadership network for future senior opportunities. Submit here and Ana will receive your registration. To include your CV, use Apply with your CV below or email Ana.</p>
+            <div class="field"><label for="cName">Your name</label><input id="cName" name="candidate-name" type="text" autocomplete="name" placeholder="Your full name"></div>
+            <div class="field"><label for="cRole">Current role</label><input id="cRole" name="candidate-current-role" type="text" placeholder="For example, Operations Director"></div>
             <div class="field-row">
               <div class="field"><label for="cLevel">Level you are seeking</label>
-                <select id="cLevel"><option>Director</option><option>Manager</option><option>C-suite</option><option>Chair or Non-Executive Director</option><option>Advisory board</option></select></div>
-              <div class="field"><label for="cLocation">Location</label><input id="cLocation" type="text" placeholder="City and country"></div>
+                <select id="cLevel" name="candidate-level-sought"><option>Director</option><option>Manager</option><option>C-suite</option><option>Chair or Non-Executive Director</option><option>Advisory board</option></select></div>
+              <div class="field"><label for="cLocation">Location</label><input id="cLocation" name="candidate-location" type="text" placeholder="City and country"></div>
             </div>
-            <div class="field"><label for="cInterest">Areas of interest</label><input id="cInterest" type="text" placeholder="Sectors or functions of interest"></div>
-            <div class="field"><label for="cExclude">Employers to exclude</label><input id="cExclude" type="text" placeholder="Including your current employer, if you wish"></div>
-            <div class="field"><label for="cMsg">Your message</label><textarea id="cMsg" placeholder="What would make a move worthwhile? Compensation expectations and notice period help Ana match well."></textarea></div>
+            <div class="field"><label for="cInterest">Areas of interest</label><input id="cInterest" name="candidate-areas-of-interest" type="text" placeholder="Sectors or functions of interest"></div>
+            <div class="field"><label for="cExclude">Employers to exclude</label><input id="cExclude" name="candidate-employers-to-exclude" type="text" placeholder="Including your current employer, if you wish"></div>
+            <div class="field"><label for="cMsg">Your message</label><textarea id="cMsg" name="candidate-message" placeholder="What would make a move worthwhile? Compensation expectations and notice period help Ana match well."></textarea></div>
             <button class="btn" type="submit" data-form="candidate" style="width:100%">Register confidentially</button>
           </div>
-          <p class="form-note" id="formNote">This opens your email app. Nothing is saved on this page, and nothing is shared without your consent.</p>
+          <p class="form-note" id="formNote">Your enquiry is sent to Ana when you press submit. Nothing is shared without your consent.</p>
+          <div class="thankyou" id="enquiryThanks" hidden><b>Thank you. Your enquiry has been received.</b> Ana will review it confidentially and come back to you.</div>
         </form>
         </div>
       </div>
@@ -2446,7 +2455,61 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
     if(items.length && group.id === "accordion"){ items[0].querySelector(".acc-btn").click(); }
   });
 
-  /* Enquiry tabs and forms open the visitor email app */
+  /* Netlify Forms capture for Hire Us, reviews and enquiries, like the
+     candidate application form. Success is shown only after a successful
+     POST; if the POST fails, the visitor gets a prefilled email fallback.
+     The GitHub Pages copy cannot capture submissions, so its submit actions
+     take the visitor to the matching section on the main Netlify website. */
+  var NETLIFY_HOME = "https://careerlunchteamconsultant.netlify.app/";
+  var IS_GITHUB_COPY = window.location.hostname === "abdulrasheedcareerlunchteam-pixel.github.io";
+  function redirectIfGithubCopy(anchor, noteEl, what){
+    if(!IS_GITHUB_COPY) return false;
+    if(noteEl) noteEl.textContent = "This copy of the website cannot capture " + what + ". Taking you to the matching section on the main website, where your submission will be captured. Please complete the form there.";
+    setTimeout(function(){ window.location.href = NETLIFY_HOME + anchor; }, 1400);
+    return true;
+  }
+  function emailFallback(noteEl, subject, body){
+    noteEl.textContent = "That did not go through just now, so nothing has been received yet. ";
+    var link = document.createElement("a");
+    link.href = "mailto:ana.s.peraton@gmail.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    link.textContent = "Email Ana at ana.s.peraton@gmail.com instead";
+    noteEl.appendChild(link);
+    noteEl.appendChild(document.createTextNode(", with your details ready to send."));
+  }
+  function submitNetlifyForm(formEl, noteEl, thanksEl, subject, body, btn, sendingLabel, doneLabel, successNote, afterReset){
+    if(btn){ btn.disabled = true; btn.textContent = sendingLabel; }
+    if(thanksEl) thanksEl.hidden = true;
+    noteEl.textContent = "Sending. Please keep this page open for a moment.";
+    var params = new URLSearchParams();
+    new FormData(formEl).forEach(function(value, key){ params.append(key, value); });
+    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: params.toString() })
+      .then(function(response){
+        if(!response.ok) throw new Error("Submission was not accepted");
+        if(thanksEl) thanksEl.hidden = false;
+        noteEl.textContent = successNote;
+        formEl.reset();
+        if(afterReset) afterReset();
+        if(btn){ btn.disabled = false; btn.textContent = doneLabel; }
+        cacheRanges();
+        if(thanksEl) thanksEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+      }).catch(function(){
+        if(btn){ btn.disabled = false; btn.textContent = doneLabel; }
+        emailFallback(noteEl, subject, body);
+        cacheRanges();
+      });
+  }
+  if(IS_GITHUB_COPY){
+    [["hireNote", "company enquiries"], ["reviewNote", "reviews"],
+     ["formNote", "enquiries"], ["applyNote", "applications and documents"]
+    ].forEach(function(pair){
+      var el = document.getElementById(pair[0]);
+      if(el) el.textContent = "Please note: this copy of the website cannot capture " + pair[1] +
+        ". Pressing submit will take you to the matching section on the main website, careerlunchteamconsultant.netlify.app, where your submission will be captured.";
+    });
+  }
+
+  /* Enquiry tabs: Submit a Vacancy and Register Confidentially */
   var form = document.getElementById("enquiryForm");
   var note = document.getElementById("formNote");
   var tabEmployer = document.getElementById("tabEmployer");
@@ -2470,6 +2533,7 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
   function val(id){ return document.getElementById(id).value.trim(); }
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
+    if(redirectIfGithubCopy("#contact", note, "enquiries")) return;
     var subject, body;
     if(activeTab === "employer"){
       var eName = val("eName"), eRole = val("eRole");
@@ -2478,6 +2542,7 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
         document.getElementById(!eName ? "eName" : "eRole").focus();
         return;
       }
+      document.getElementById("enquiryType").value = "Employer vacancy";
       subject = "Confidential search enquiry: " + eRole;
       body = "Dear Ana,\n\nI would like to discuss a senior appointment in confidence.\n\n" +
         "Name: " + eName + "\nRole title: " + eRole +
@@ -2494,6 +2559,7 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
         document.getElementById("cName").focus();
         return;
       }
+      document.getElementById("enquiryType").value = "Candidate registration";
       subject = "Confidential registration for senior opportunities: " + cName;
       body = "Dear Ana,\n\nI would like to register confidentially for senior opportunities.\n\n" +
         "Name: " + cName +
@@ -2503,24 +2569,27 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
         "\nAreas of interest: " + (val("cInterest") || "To discuss") +
         "\nEmployers to exclude: " + (val("cExclude") || "None stated") +
         (val("cMsg") ? "\n\n" + val("cMsg") : "") +
-        "\n\nPlease do not share my details with any organisation without my consent. I have attached my CV if I wish to include it.\n\nKind regards,\n" + cName;
+        "\n\nPlease do not share my details with any organisation without my consent.\n\nKind regards,\n" + cName;
     }
-    note.textContent = "Opening your email app with the message ready to send to Ana.";
-    window.location.href = "mailto:ana.s.peraton@gmail.com?subject=" +
-      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    var btn = ev.submitter || form.querySelector('button[type="submit"]');
+    var doneLabel = activeTab === "employer" ? "Tell Ana about the role" : "Register confidentially";
+    submitNetlifyForm(form, note, document.getElementById("enquiryThanks"), subject, body, btn,
+      "Sending your enquiry...", doneLabel,
+      "Enquiry received. Thank you. Ana will review it confidentially.");
   });
 
 
-  /* Hire Us company enquiry opens the visitor email app */
+  /* Hire Us company enquiry: Netlify Forms capture */
   var hireForm = document.getElementById("hireForm");
   if(hireForm){
     hireForm.addEventListener("submit", function(ev){
       ev.preventDefault();
       var note = document.getElementById("hireNote");
+      if(redirectIfGithubCopy("#hire-us", note, "company enquiries")) return;
       var company = val("hCompany"), name = val("hName"), email = val("hEmail"), role = val("hRole");
-      if(!company || !name || !email || !role){
-        note.textContent = "Please add your company name, your name, your work email and the role you need help filling, then press the button again.";
-        document.getElementById(!company ? "hCompany" : (!name ? "hName" : (!email ? "hEmail" : "hRole"))).focus();
+      if(!company || !name || !email || email.indexOf("@") === -1 || !role){
+        note.textContent = "Please add your company name, your name, a valid work email and the role you need help filling, then press the button again.";
+        document.getElementById(!company ? "hCompany" : (!name ? "hName" : (!email || email.indexOf("@") === -1 ? "hEmail" : "hRole"))).focus();
         return;
       }
       var subject = "Company search enquiry: " + company + ", " + role;
@@ -2535,9 +2604,10 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
         "\nConfidentiality need: " + val("hConf") +
         (val("hMsg") ? "\n\nMessage:\n" + val("hMsg") : "") +
         "\n\nKind regards,\n" + name + "\n" + company;
-      note.textContent = "Opening your email app with the company enquiry ready to send to Ana.";
-      window.location.href = "mailto:ana.s.peraton@gmail.com?subject=" +
-        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      var btn = ev.submitter || hireForm.querySelector('button[type="submit"]');
+      submitNetlifyForm(hireForm, note, document.getElementById("hireThanks"), subject, body, btn,
+        "Sending your enquiry...", "Reach out to Ana and the team",
+        "Company enquiry received. Thank you. Ana and the team will review it confidentially.");
     });
   }
 
@@ -2572,7 +2642,29 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
       "VP": ["vp", "vice president"],
       "Head": ["head of", "head,"]
     };
-    var STOP = { the:1, and:1, for:1, with:1, role:1, roles:1, job:1, jobs:1, senior:1 };
+    var STOP = { the:1, and:1, for:1, with:1, role:1, roles:1, job:1, jobs:1, senior:1, sr:1,
+      of:1, in:1, at:1, to:1, an:1, or:1, per:1,
+      ireland:1, uk:1, usa:1, remote:1, london:1, dublin:1, england:1, scotland:1, wales:1, america:1 };
+    /* Level words describe seniority, not function. A multi-word search such
+       as Finance Director must match the function word, Finance, in the title,
+       tags or category. Matching Director alone is never enough. */
+    var LEVEL_TOKENS = { director:1, manager:1, chief:1, executive:1, head:1, vp:1, president:1,
+      board:1, chair:1, officer:1, lead:1, principal:1, partner:1, non:1, nonexecutive:1, ned:1,
+      ceo:1, cfo:1, coo:1, cto:1, cmo:1, chro:1, cro:1 };
+    var SYNONYMS = {
+      finance: ["finance", "financial", "accounting", "accountant"],
+      accounting: ["accounting", "accountant", "finance", "financial"],
+      sales: ["sales", "revenue"],
+      marketing: ["marketing", "brand"],
+      operations: ["operations", "operational", "ops"],
+      technology: ["technology", "software", "engineering", "digital", "tech"],
+      ai: ["ai", "artificial intelligence", "machine learning"],
+      data: ["data", "analytics"],
+      hr: ["hr", "human resources", "people"],
+      human: ["human", "people"],
+      resources: ["resources", "people"],
+      people: ["people", "human resources", "hr"]
+    };
 
     function cleanText(value, max){
       var text = String(value == null ? "" : value)
@@ -2624,27 +2716,51 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
       var t = " " + title.toLowerCase() + " ";
       return words.some(function(w){ return t.indexOf(w) !== -1; });
     }
+    function escapeRe(text){ return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+    function containsToken(hay, token){
+      if(token.indexOf(" ") !== -1) return hay.indexOf(token) !== -1;
+      if(token.length <= 3) return new RegExp("\\b" + escapeRe(token) + "\\b").test(hay);
+      return new RegExp("\\b" + escapeRe(token)).test(hay);
+    }
+    function functionIn(token, hay){
+      var variants = SYNONYMS[token] || [token];
+      return variants.some(function(v){ return containsToken(hay, v); });
+    }
+    function splitTokens(tokens){
+      var fn = [], level = [];
+      tokens.forEach(function(t){ (LEVEL_TOKENS[t] ? level : fn).push(t); });
+      return { fn: fn, level: level };
+    }
     function scoreJob(job, tokens, wantedLocation, sector){
       var title = job.title.toLowerCase();
-      var hay = (job.title + " " + job.company + " " + job.tags).toLowerCase();
-      var score = 0, matched = 0;
-      tokens.forEach(function(t){
-        if(title.indexOf(t) !== -1){ score += 4; matched++; }
-        else if(hay.indexOf(t) !== -1){ score += 2; matched++; }
-        else if(job.summary.toLowerCase().indexOf(t) !== -1){ score += 1; matched++; }
-      });
-      if(tokens.length && matched === 0) return -1;
-      if(tokens.length > 1 && matched === tokens.length) score += 4;
-      if(SENIOR.test(job.title)) score += 2;
+      var titleTags = title + " " + (job.tags || "").toLowerCase();
+      var parts = splitTokens(tokens);
+      /* Function gate: every function word must appear in title, tags or
+         category. Summary and company mentions do not count, so a Brand
+         Director role cannot surface for Finance Director. */
+      if(parts.fn.length && !parts.fn.every(function(t){ return functionIn(t, titleTags); })) return -1;
+      if(!parts.fn.length && parts.level.length &&
+         !parts.level.some(function(t){ return containsToken(titleTags, t); })) return -1;
+      var funcInTitle = parts.fn.filter(function(t){ return functionIn(t, title); }).length;
+      var levelInTitle = parts.level.some(function(t){ return containsToken(title, t); }) || SENIOR.test(job.title);
+      var phrase = tokens.join(" ");
+      var exactPhrase = phrase.length > 0 && title.indexOf(phrase) !== -1;
+      /* Ranking: exact title phrase first, then function plus level in the
+         title, then function in the title, then function in tags only. */
+      var tier = exactPhrase ? 3 :
+        (parts.fn.length && funcInTitle === parts.fn.length && levelInTitle) ? 2 :
+        (parts.fn.length && funcInTitle === parts.fn.length) ? 1 : 0;
+      var score = tier * 100 + funcInTitle * 10 + (levelInTitle ? 5 : 0);
       if(wantedLocation !== "any" && locationOk(job.location, wantedLocation)) score += 2;
-      if(sector !== "any" && hay.indexOf(sector.toLowerCase().split(" ")[0]) !== -1) score += 2;
+      if(sector !== "any" && titleTags.indexOf(sector.toLowerCase().split(" ")[0]) !== -1) score += 2;
       return score;
     }
 
     function jobicyUrl(q){
       var params = new URLSearchParams();
       params.set("count", "30");
-      var tag = q.keyword || (q.level !== "any" ? q.level : "director");
+      var fnTokens = splitTokens(tokensOf(q.keyword)).fn;
+      var tag = fnTokens[0] || q.keyword || (q.level !== "any" ? q.level : "director");
       params.set("tag", tag);
       if(q.location === "UK") params.set("geo", "uk");
       else if(q.location === "USA") params.set("geo", "usa");
@@ -2820,9 +2936,12 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
             var score = scoreJob(job, tokens, q.location, q.sector);
             if(score < 0) return;
             var dedupe = (job.title + "|" + job.company).toLowerCase();
-            if(seen[dedupe]) return;
-            seen[dedupe] = true;
             job.score = score;
+            if(seen[dedupe] != null){
+              if(score > ranked[seen[dedupe]].score) ranked[seen[dedupe]] = job;
+              return;
+            }
+            seen[dedupe] = ranked.length;
             ranked.push(job);
           });
         });
@@ -2887,10 +3006,10 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
     });
   })();
 
-  /* Add your review: star picker and email submission, checked before publishing */
+  /* Add your review: star picker and Netlify capture, checked before publishing */
   var starLabels = Array.prototype.slice.call(document.querySelectorAll("#starPicker label"));
   function paintStars(){
-    var checked = document.querySelector('input[name="rStars"]:checked');
+    var checked = document.querySelector('input[name="star-rating"]:checked');
     var n = checked ? parseInt(checked.value, 10) : 0;
     starLabels.forEach(function(label, i){ label.classList.toggle("on", i < n); });
   }
@@ -2902,9 +3021,10 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
     reviewForm.addEventListener("submit", function(ev){
       ev.preventDefault();
       var note = document.getElementById("reviewNote");
+      if(redirectIfGithubCopy("#reviews", note, "reviews")) return;
       var name = val("rName"), text = val("rText");
-      var stars = document.querySelector('input[name="rStars"]:checked');
-      var permission = document.querySelector('input[name="rPermission"]:checked');
+      var stars = document.querySelector('input[name="star-rating"]:checked');
+      var permission = document.querySelector('input[name="publishing-permission"]:checked');
       if(!name || !stars || !text || !permission){
         note.textContent = "Please add your name, choose a star rating, write your review and choose how it may be published, then press the button again.";
         document.getElementById(!name ? "rName" : "rText").focus();
@@ -2922,11 +3042,11 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
         "\nPublishing permission: " + permission.value +
         "\n\nReview:\n" + text +
         "\n\nI understand this review will be verified and approved before appearing on the website.\n\nKind regards,\n" + name;
-      document.getElementById("reviewThanks").hidden = false;
-      note.textContent = "Thank you. Opening your email app with your review ready to send to Ana for checking before publishing.";
-      cacheRanges();
-      window.location.href = "mailto:ana.s.peraton@gmail.com?subject=" +
-        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      var btn = ev.submitter || reviewForm.querySelector('button[type="submit"]');
+      submitNetlifyForm(reviewForm, note, document.getElementById("reviewThanks"), subject, body, btn,
+        "Sending your review...", "Send my review for checking",
+        "Review received. Thank you. It will be verified and approved before publishing.",
+        paintStars);
     });
   }
 
@@ -2997,6 +3117,7 @@ body.low-perf .hero-rays2,body.low-perf .hero-glow2,body.low-perf .portal-ring2:
       var note = document.getElementById("applyNote");
       var thanks = document.getElementById("applyThanks");
       var submitBtn = document.getElementById("applySubmit");
+      if(redirectIfGithubCopy("#apply", note, "applications and documents")) return;
       var name = val("aName"), email = val("aEmail"), title = val("aTitle"), location = val("aLocation");
       var cv = document.getElementById("aCv");
       var consent = document.getElementById("aConsent");
